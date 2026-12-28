@@ -27,10 +27,15 @@ public class GeneratorTile extends TileEntity implements ITickableTileEntity {
             stored++;
             setChanged();
         }
-        // Push into a chest or hopper placed on top
-        TileEntity above = level.getBlockEntity(worldPosition.above());
-        if (above == null) return;
-        above.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, Direction.DOWN).ifPresent(inv -> {
+        push(Direction.DOWN); // hopper or chest below
+        push(Direction.UP);   // hopper or chest above
+    }
+
+    private void push(Direction dir) {
+        if (stored == 0) return;
+        TileEntity other = level.getBlockEntity(worldPosition.relative(dir));
+        if (other == null) return;
+        other.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, dir.getOpposite()).ifPresent(inv -> {
             ItemStack rest = ItemHandlerHelper.insertItem(inv, new ItemStack(Items.BLACKSTONE, stored), false);
             stored = rest.getCount();
             setChanged();
