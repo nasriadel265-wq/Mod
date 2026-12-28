@@ -15,6 +15,7 @@ jobs:
           unzip -q mdk.zip -d mdk
           rm -rf mdk/src
           cp -r blackstone_generator_source/src mdk/src
+          cp -r spear_update/blackstone_generator_source/src/. mdk/src/
           cd mdk
           chmod +x gradlew
           ./gradlew build --no-daemon
@@ -22,4 +23,3 @@ jobs:
         with:
           name: blackstone-generator
           path: mdk/build/libs/*.jar
-          
