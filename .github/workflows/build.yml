@@ -14,7 +14,7 @@ jobs:
           curl -fLo mdk.zip https://maven.minecraftforge.net/net/minecraftforge/forge/1.16.5-36.2.34/forge-1.16.5-36.2.34-mdk.zip
           unzip -q mdk.zip -d mdk
           rm -rf mdk/src
-          cp -r src mdk/src
+          https://github.com/nasriadel265-wq/Mod/edit/main/.github/workflows/build.yml
           cd mdk
           chmod +x gradlew
           ./gradlew build --no-daemon
