@@ -1,0 +1,4 @@
+{"type":"minecraft:crafting_shaped",
+ "pattern":["CCC","WIL","CCC"],
+ "key":{"C":{"item":"minecraft:cobblestone"},"W":{"item":"minecraft:water_bucket"},"L":{"item":"minecraft:lava_bucket"},"I":{"item":"minecraft:iron_ingot"}},
+ "result":{"item":"bsgen:blackstone_generator"}}
